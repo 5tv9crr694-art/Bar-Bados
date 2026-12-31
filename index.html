@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="da"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171816"><link rel="manifest" href="./manifest.webmanifest"><title>Bar-Bados</title>
+<style>
+:root{--bg:#171816;--panel:#24251f;--cream:#f3efe6;--muted:#aaa79e;--gold:#c7a66a;--line:#414139}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:auto;padding:20px 18px 100px}header{display:flex;justify-content:space-between;align-items:center;padding:12px 0 25px}
+.brand{font:30px Georgia,serif}.brand span{color:var(--gold)}.sub{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+h1{font:30px Georgia,serif;margin:20px 0 8px}h2{font:22px Georgia,serif;font-weight:400}.muted{color:var(--muted)}
+.hero,.panel,.bottle{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:18px;margin:12px 0}
+.hero{background:linear-gradient(135deg,#3b3b30,#22231f);padding:24px}.hero p{line-height:1.55;color:#d0cabe}
+button{border:0;border-radius:12px;padding:12px 16px;background:var(--gold);color:#171816;font-weight:650;font-size:15px}
+.secondary{background:#33342e;color:var(--cream);border:1px solid var(--line)}.actions{display:flex;gap:9px;flex-wrap:wrap}
+nav{position:fixed;bottom:0;left:0;right:0;background:#1d1e1b;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 3px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:145px;background:none;color:var(--muted);font-size:11px;padding:6px 2px}nav button b{display:block;font-size:20px;font-weight:400}nav button.active{color:var(--gold)}
+.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bottle{padding:0;overflow:hidden;margin:0}.bottle img{width:100%;height:145px;object-fit:cover}.info{padding:12px}.info strong{font:17px Georgia,serif}.info small{display:block;color:var(--muted);margin-top:5px}
+.field{display:block;margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#191a17;color:var(--cream)}
+.empty{border:1px dashed #555;border-radius:15px;padding:22px;color:var(--muted);text-align:center;grid-column:1/-1}.notice{font-size:12px;color:var(--muted);line-height:1.5}.result{white-space:pre-wrap;line-height:1.5}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><div class="wrap">
+<header><div><div class="brand">Bar-<span>Bados</span></div><div class="sub">Your private cellar & bar</div></div><button class="secondary" id="account">Log ind</button></header>
+<main>
+<section id="home"><div class="hero"><div class="sub" style="color:var(--gold)">Velkommen til dit barskab</div><h1>Gode flasker.<br>Gode oplevelser.</h1><p>Saml dine vine og spiritus ét sted, og find inspiration til det næste glas eller den næste cocktail.</p><div class="actions"><button data-go="add">＋ Tilføj flaske</button><button class="secondary" data-go="cellar">Se barskab</button></div></div><h2>Din samling</h2><div id="homeItems" class="grid"></div></section>
+<section id="cellar" class="hidden"><h1>Barskab</h1><input class="field" id="search" placeholder="Søg i din samling"><div id="items" class="grid"></div></section>
+<section id="add" class="hidden"><h1>Tilføj flaske</h1><div class="panel"><p class="muted">Tag et billede eller vælg et fra dine billeder.</p><form id="form">
+<div class="field"><label>Flaskebillede</label><input id="photo" type="file" accept="image/*" capture="environment"></div>
+<div class="field"><label>Navn *</label><input id="name" required placeholder="Fx Barolo DOCG"></div>
+<div class="field"><label>Producent</label><input id="producer"></div>
+<div class="field"><label>Kategori</label><select id="category"><option value="wine">Vin</option><option value="spirit">Spiritus</option><option value="liqueur">Likør</option><option value="mixer">Mixer</option><option value="other">Andet</option></select></div>
+<div class="field"><label>Land</label><input id="country"></div><div class="field"><label>Region</label><input id="region"></div>
+<div class="field"><label>Årgang</label><input id="vintage" type="number"></div><div class="field"><label>Beskrivelse</label><textarea id="description" rows="3"></textarea></div>
+<button type="submit">Gem flaske</button></form><p id="formMsg" class="notice"></p></div></section>
+<section id="food" class="hidden"><h1>Mad & vin</h1><div class="panel"><p>Find vin fra din egen samling, der passer til maden.</p><div class="field"><label>Hvad skal du spise?</label><input id="meal" placeholder="Fx oksemørbrad med svampe"></div><button id="foodBtn">Få inspiration</button><p id="foodResult" class="result"></p></div></section>
+<section id="drinks" class="hidden"><h1>Cocktails</h1><div class="panel"><p>Få inspiration ud fra spiritus i dit barskab.</p><button id="drinkBtn">Find cocktailidéer</button><p id="drinkResult" class="result"></p></div></section>
+<section id="login" class="hidden"><h1>Din konto</h1><div class="panel"><p class="muted">Login forbindes til din Supabase-konto i næste trin.</p><div class="field"><label>E-mail</label><input type="email" id="email"></div><div class="field"><label>Adgangskode</label><input type="password" id="password"></div><p class="notice">Vi indsætter Supabase-forbindelsen, når filerne ligger på GitHub.</p></div></section>
+</main></div>
+<nav><button class="active" data-go="home"><b>⌂</b>Hjem</button><button data-go="cellar"><b>▤</b>Barskab</button><button data-go="add"><b>＋</b>Tilføj</button><button data-go="food"><b>◒</b>Mad & vin</button><button data-go="drinks"><b>✧</b>Cocktails</button></nav>
+<script>
+let bottles=[];const $=id=>document.getElementById(id);
+function go(id){document.querySelectorAll('main section').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.go===id));render()}
+document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>go(x.dataset.go));$('account').onclick=()=>go('login');
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(b){return `<article class="bottle">${b.image?`<img src="${b.image}">`:'<div style="height:145px;display:grid;place-items:center;font-size:42px;color:#c7a66a">♜</div>'}<div class="info"><strong>${esc(b.name)}</strong><small>${esc([b.producer,b.region,b.vintage].filter(Boolean).join(' · ')||b.category)}</small></div></article>`}
+function render(){let q=($('search')?.value||'').toLowerCase(),a=bottles.filter(b=>(b.name+' '+b.producer+' '+b.country+' '+b.region).toLowerCase().includes(q));$('items').innerHTML=a.map(card).join('')||'<div class="empty">Dit barskab er tomt endnu. Tilføj din første flaske.</div>';$('homeItems').innerHTML=bottles.slice(0,4).map(card).join('')||'<div class="empty">Din samling begynder her.</div>'}
+$('search').oninput=render;
+$('form').onsubmit=e=>{e.preventDefault();let f=$('photo').files[0],save=image=>{bottles.unshift({name:$('name').value,producer:$('producer').value,category:$('category').value,country:$('country').value,region:$('region').value,vintage:$('vintage').value,description:$('description').value,image});localStorage.setItem('barbados-demo',JSON.stringify(bottles));$('form').reset();$('formMsg').textContent='Flasken er gemt lokalt i denne første demo. Supabase-gemning tilsluttes i næste trin.';go('cellar')};if(f){let r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(f)}else save(null)};
+$('foodBtn').onclick=()=>{let wines=bottles.filter(b=>b.category==='wine');$('foodResult').textContent=!$('meal').value?'Skriv, hvad du skal spise.':wines.length?'Mulige vine fra din samling:\\n'+wines.map(x=>'• '+x.name).join('\\n'):'Du har endnu ikke gemt vin i barskabet.'};
+$('drinkBtn').onclick=()=>{let s=bottles.filter(b=>['spirit','liqueur'].includes(b.category));$('drinkResult').textContent=s.length?'Spiritus i din samling:\\n'+s.map(x=>'• '+x.name).join('\\n')+'\\nCocktailopskrifter udbygges i næste version.':'Tilføj spiritus i barskabet for at få cocktailidéer.'};
+try{bottles=JSON.parse(localStorage.getItem('barbados-demo')||'[]')}catch{}render();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
